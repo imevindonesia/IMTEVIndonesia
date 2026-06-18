@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMTEV – Indonesian Modern Travel Electric Vehicle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#020b18;
+  --navy2:#041020;
+  --navy3:#071830;
+  --blue:#00c8ff;
+  --blue2:#0090d4;
+  --blue3:#00e5ff;
+  --glow:rgba(0,200,255,0.15);
+  --glow2:rgba(0,200,255,0.08);
+  --white:#ffffff;
+  --off:#c8d8e8;
+  --muted:#5a7a94;
+  --glass:rgba(255,255,255,0.04);
+  --glass2:rgba(0,200,255,0.06);
+  --border:rgba(0,200,255,0.15);
+  --border2:rgba(255,255,255,0.08);
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* LOADING */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.6s ease,visibility 0.6s ease;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{
+  font-family:var(--font-head);font-size:2.5rem;font-weight:800;
+  letter-spacing:0.15em;color:var(--white);margin-bottom:1rem;
+}
+.loader-logo span{color:var(--blue)}
+.loader-bar{width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.loader-fill{
+  height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--blue3));
+  border-radius:2px;
+  animation:loadfill 1.8s ease forwards;
+}
+@keyframes loadfill{to{width:100%}}
+.loader-text{margin-top:1rem;font-size:0.75rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.25rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+}
+nav.scrolled{
+  background:rgba(2,11,24,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0.9rem 4rem;
+}
+.nav-logo{
+  font-family:var(--font-head);font-size:1.5rem;font-weight:800;letter-spacing:0.12em;
+  text-decoration:none;color:var(--white);
+}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--off);text-decoration:none;transition:color 0.3s;
+  font-weight:500;
+}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{
+  background:transparent;border:1px solid var(--blue);
+  color:var(--blue);padding:0.5rem 1.4rem;border-radius:3px;
+  font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:600;
+  cursor:pointer;transition:all 0.3s;text-decoration:none;font-family:var(--font-head);
+}
+.nav-cta:hover{background:var(--blue);color:var(--navy)}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-ham span{width:24px;height:1.5px;background:var(--white);transition:all 0.3s;display:block}
+
+/* HERO */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%,rgba(0,144,212,0.18) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 20%,rgba(0,200,255,0.07) 0%,transparent 60%),
+    linear-gradient(180deg,var(--navy) 0%,#010c1c 60%,#010a18 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,200,255,0.04) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+}
+.hero-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+}
+.orb1{width:600px;height:600px;background:rgba(0,144,212,0.12);top:-10%;right:-15%}
+.orb2{width:400px;height:400px;background:rgba(0,200,255,0.06);bottom:-5%;left:-10%}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;max-width:900px;padding:0 2rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid var(--border);background:var(--glass2);
+  padding:0.4rem 1.2rem;border-radius:100px;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:2rem;
+  backdrop-filter:blur(10px);
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,200,255,0.5)}50%{opacity:0.7;box-shadow:0 0 0 6px rgba(0,200,255,0)}}
+h1{
+  font-family:var(--font-head);font-size:clamp(2.4rem,6vw,5rem);
+  font-weight:800;line-height:1.08;letter-spacing:-0.02em;
+  margin-bottom:1.5rem;
+}
+h1 .line2{color:var(--blue);display:block;text-shadow:0 0 60px rgba(0,200,255,0.4)}
+.hero-sub{
+  font-size:clamp(0.95rem,2vw,1.15rem);color:var(--off);
+  max-width:560px;margin:0 auto 3rem;font-weight:300;line-height:1.7;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue2),var(--blue));
+  color:var(--navy);padding:0.9rem 2.2rem;border:none;border-radius:4px;
+  font-family:var(--font-head);font-size:0.82rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  box-shadow:0 0 30px rgba(0,200,255,0.3);
+  transition:all 0.3s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,200,255,0.5)}
+.btn-outline{
+  border:1px solid rgba(255,255,255,0.2);color:var(--white);
+  padding:0.9rem 2.2rem;border-radius:4px;background:rgba(255,255,255,0.04);
+  font-family:var(--font-head);font-size:0.82rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  backdrop-filter:blur(10px);transition:all 0.3s;
+}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);background:var(--glass2)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:var(--muted);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--blue),transparent);animation:scrolldown 1.5s ease infinite}
+@keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* CAR SVG HERO */
+.hero-car{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:center;
+  pointer-events:none;
+}
+.hero-car svg{width:min(700px,90vw);opacity:0.35;filter:drop-shadow(0 0 40px rgba(0,200,255,0.3))}
+
+/* SECTION BASE */
+section{padding:7rem 4rem}
+.section-label{
+  font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:0.75rem;font-family:var(--font-head);font-weight:600;
+}
+.section-title{
+  font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1.25rem;
+}
+.section-sub{color:var(--off);font-weight:300;max-width:560px;line-height:1.75}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);margin:1.5rem 0}
+
+/* STATS BAR */
+.stats-bar{
+  background:var(--glass2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:2.5rem 4rem;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+  position:relative;
+}
+.stat-item{text-align:center;position:relative}
+.stat-item:not(:last-child)::after{
+  content:'';position:absolute;right:0;top:10%;height:80%;
+  width:1px;background:var(--border);
+}
+.stat-num{
+  font-family:var(--font-head);font-size:2.5rem;font-weight:800;
+  color:var(--blue);line-height:1;margin-bottom:0.3rem;
+  text-shadow:0 0 30px rgba(0,200,255,0.3);
+}
+.stat-label{font-size:0.78rem;color:var(--off);letter-spacing:0.05em}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{
+  position:relative;border-radius:8px;overflow:hidden;
+  background:var(--navy3);border:1px solid var(--border);
+  aspect-ratio:4/3;
+}
+.about-img-inner{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--navy3) 0%,#081c38 50%,var(--navy3) 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.about-img-inner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 80%,rgba(0,144,212,0.25) 0%,transparent 70%);
+}
+.ev-illustration{width:85%;position:relative;z-index:1}
+.about-badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.about-badge{
+  border:1px solid var(--border);background:var(--glass);
+  border-radius:6px;padding:1.25rem;transition:all 0.3s;
+  backdrop-filter:blur(10px);
+}
+.about-badge:hover{border-color:var(--blue);background:var(--glass2);transform:translateY(-2px)}
+.about-badge-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.about-badge h4{font-family:var(--font-head);font-size:0.85rem;font-weight:600;margin-bottom:0.2rem;color:var(--blue)}
+.about-badge p{font-size:0.78rem;color:var(--muted)}
+.services-list{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.5rem}
+.service-item{
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:0.88rem;color:var(--off);
+}
+.service-item::before{
+  content:'';width:6px;height:6px;background:var(--blue);border-radius:50%;
+  box-shadow:0 0 8px rgba(0,200,255,0.6);flex-shrink:0;
+}
+
+/* WHY SECTION */
+.why-section{background:var(--navy2)}
+.why-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;
+}
+.why-card{
+  background:var(--glass);border:1px solid var(--border2);
+  border-radius:8px;padding:2rem;
+  transition:all 0.4s ease;position:relative;overflow:hidden;
+  cursor:default;
+  backdrop-filter:blur(20px);
+}
+.why-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(0,200,255,0.08) 0%,transparent 70%);
+  opacity:0;transition:opacity 0.4s;
+}
+.why-card:hover{border-color:var(--blue);transform:translateY(-6px)}
+.why-card:hover::before{opacity:1}
+.why-icon{
+  width:50px;height:50px;border-radius:8px;
+  border:1px solid var(--border);background:var(--glass2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.25rem;
+  transition:all 0.3s;
+}
+.why-card:hover .why-icon{border-color:var(--blue);box-shadow:0 0 20px rgba(0,200,255,0.2)}
+.why-card h3{
+  font-family:var(--font-head);font-size:1rem;font-weight:700;
+  margin-bottom:0.6rem;letter-spacing:0.03em;
+}
+.why-card p{font-size:0.83rem;color:var(--muted);line-height:1.7}
+
+/* ARMADA */
+.armada-wrap{max-width:1000px;margin:0 auto}
+.armada-visual{
+  border:1px solid var(--border);border-radius:12px;
+  background:linear-gradient(135deg,var(--navy3),#081c38);
+  padding:4rem 3rem;margin-bottom:3rem;position:relative;overflow:hidden;
+  text-align:center;
+}
+.armada-visual::before{
+  content:'DARION EV';
+  position:absolute;top:2rem;left:2rem;
+  font-family:var(--font-head);font-size:5rem;font-weight:800;
+  color:rgba(0,200,255,0.04);letter-spacing:0.3em;
+  pointer-events:none;line-height:1;
+}
+.armada-visual::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:200px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(0,144,212,0.2) 0%,transparent 70%);
+}
+.armada-name{
+  font-family:var(--font-head);font-size:0.7rem;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem;
+}
+.armada-model{
+  font-family:var(--font-head);font-size:2.5rem;font-weight:800;margin-bottom:2rem;
+}
+.darion-svg{max-width:600px;width:100%;position:relative;z-index:1;filter:drop-shadow(0 20px 60px rgba(0,144,212,0.4))}
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.spec-card{
+  text-align:center;padding:1.5rem 1rem;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--glass);backdrop-filter:blur(10px);
+  transition:all 0.3s;
+}
+.spec-card:hover{border-color:var(--blue);background:var(--glass2)}
+.spec-icon{font-size:1.5rem;margin-bottom:0.6rem}
+.spec-val{
+  font-family:var(--font-head);font-size:1.3rem;font-weight:700;
+  color:var(--blue);margin-bottom:0.2rem;
+}
+.spec-label{font-size:0.75rem;color:var(--muted);letter-spacing:0.05em}
+.compare-bar{
+  background:var(--glass);border:1px solid var(--border);border-radius:8px;
+  padding:2rem;margin-top:2rem;
+}
+.compare-title{font-family:var(--font-head);font-size:0.8rem;letter-spacing:0.15em;color:var(--off);text-transform:uppercase;margin-bottom:1.5rem}
+.compare-row{display:flex;align-items:center;gap:1.5rem;margin-bottom:1rem}
+.compare-row:last-child{margin-bottom:0}
+.compare-label{font-size:0.82rem;color:var(--muted);width:100px;flex-shrink:0}
+.compare-track{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;position:relative}
+.compare-fill{height:100%;border-radius:3px;position:relative}
+.fill-ev{background:linear-gradient(90deg,var(--blue2),var(--blue3))}
+.fill-bbm{background:rgba(255,120,50,0.6)}
+.compare-val{font-size:0.82rem;font-family:var(--font-head);font-weight:600;width:80px;text-align:right}
+.compare-val.ev{color:var(--blue)}
+.compare-val.bbm{color:rgba(255,150,80,0.9)}
+
+/* SERVICES */
+.services-section{background:var(--navy2)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:4rem}
+.service-card{
+  border:1px solid var(--border2);border-radius:8px;
+  padding:2.5rem 2rem;background:var(--glass);
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue2),var(--blue3));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.4s;
+}
+.service-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-num{
+  font-family:var(--font-head);font-size:0.7rem;letter-spacing:0.2em;
+  color:var(--blue);margin-bottom:1rem;
+}
+.service-card h3{
+  font-family:var(--font-head);font-size:1.05rem;font-weight:700;
+  margin-bottom:0.75rem;
+}
+.service-card p{font-size:0.83rem;color:var(--muted);line-height:1.7}
+.service-icon{font-size:2rem;margin-bottom:1.25rem;display:block}
+
+/* TRIPS */
+.trips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.trip-card{
+  border-radius:10px;overflow:hidden;position:relative;
+  border:1px solid var(--border2);
+  background:var(--navy3);
+  transition:all 0.4s;cursor:pointer;
+}
+.trip-card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 30px rgba(0,200,255,0.1)}
+.trip-img{
+  height:220px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.trip-img-bg{
+  position:absolute;inset:0;transition:transform 0.6s ease;
+}
+.trip-card:hover .trip-img-bg{transform:scale(1.08)}
+.trip-img svg{position:relative;z-index:1}
+.trip-body{padding:1.75rem}
+.trip-tag{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:0.5rem;
+}
+.trip-card h3{font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin-bottom:0.5rem}
+.trip-card p{font-size:0.82rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.trip-meta{display:flex;gap:1rem}
+.trip-meta span{
+  font-size:0.75rem;color:var(--off);
+  display:flex;align-items:center;gap:0.3rem;
+}
+.trip-meta span::before{content:'→';color:var(--blue)}
+
+/* PARTNERSHIP */
+.partnership-section{
+  background:var(--navy2);
+  position:relative;overflow:hidden;
+}
+.partnership-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,144,212,0.07) 0%,transparent 70%);
+}
+.partner-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:4rem}
+.partner-card{
+  text-align:center;padding:2rem 1rem;
+  border:1px solid var(--border2);border-radius:8px;
+  background:var(--glass);transition:all 0.4s;
+}
+.partner-card:hover{border-color:var(--blue);background:var(--glass2);transform:translateY(-4px)}
+.partner-icon{font-size:2.5rem;margin-bottom:0.75rem;display:block}
+.partner-card h4{font-family:var(--font-head);font-size:0.85rem;font-weight:600;color:var(--off)}
+.partner-cta{
+  margin-top:4rem;text-align:center;
+  border:1px solid var(--border);border-radius:10px;padding:4rem;
+  background:var(--glass);backdrop-filter:blur(20px);position:relative;
+}
+.partner-cta::before{
+  content:'';position:absolute;inset:0;border-radius:10px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,200,255,0.06) 0%,transparent 60%);
+}
+.partner-cta h2{
+  font-family:var(--font-head);font-size:clamp(1.5rem,3vw,2.2rem);
+  font-weight:800;margin-bottom:1rem;position:relative;
+}
+.partner-cta p{color:var(--off);margin-bottom:2rem;font-weight:300;position:relative}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:1rem;margin-top:4rem;
+}
+.gallery-item{
+  border-radius:8px;overflow:hidden;position:relative;
+  background:var(--navy3);border:1px solid var(--border2);
+  transition:all 0.4s;cursor:pointer;
+}
+.gallery-item:hover{border-color:var(--blue);transform:scale(1.02)}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-item.tall{grid-row:span 2}
+.gallery-img{width:100%;height:220px;object-fit:cover;display:flex;align-items:center;justify-content:center}
+.gallery-item.tall .gallery-img{height:100%;min-height:460px}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+  display:flex;align-items:flex-end;padding:1.25rem;
+}
+.gallery-caption{font-size:0.8rem;color:var(--white);letter-spacing:0.05em}
+
+/* TESTIMONIAL */
+.testimonials-section{background:var(--navy2)}
+.testimonials-wrap{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-top:4rem;
+}
+.testi-card{
+  border:1px solid var(--border2);border-radius:8px;
+  padding:2rem;background:var(--glass);
+  transition:all 0.4s;
+}
+.testi-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.testi-stars{display:flex;gap:3px;margin-bottom:1rem}
+.star{color:var(--blue);font-size:0.85rem}
+.testi-text{
+  font-size:0.88rem;color:var(--off);line-height:1.8;
+  margin-bottom:1.5rem;font-style:italic;
+  border-left:2px solid var(--blue);padding-left:1rem;
+}
+.testi-author{display:flex;align-items:center;gap:0.75rem}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue2),var(--blue3));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:0.85rem;font-weight:700;color:var(--navy);
+}
+.testi-info h4{font-family:var(--font-head);font-size:0.85rem;font-weight:600}
+.testi-info p{font-size:0.75rem;color:var(--muted)}
+
+/* CONTACT */
+.contact-section{position:relative;overflow:hidden}
+.contact-section::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 50% at 0% 50%,rgba(0,144,212,0.1) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 100% 50%,rgba(0,200,255,0.06) 0%,transparent 70%);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;position:relative}
+.contact-info h2{
+  font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);
+  font-weight:800;margin-bottom:1rem;
+}
+.contact-links{display:flex;flex-direction:column;gap:1.25rem;margin-top:2.5rem}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;
+  border:1px solid var(--border2);border-radius:8px;
+  padding:1.25rem 1.5rem;background:var(--glass);
+  text-decoration:none;color:var(--white);
+  transition:all 0.3s;
+}
+.contact-link:hover{border-color:var(--blue);background:var(--glass2);transform:translateX(4px)}
+.contact-link-icon{
+  width:42px;height:42px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.icon-wa{background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.3)}
+.icon-ig{background:rgba(225,48,108,0.15);border:1px solid rgba(225,48,108,0.3)}
+.icon-tt{background:rgba(255,0,80,0.1);border:1px solid rgba(255,0,80,0.2)}
+.contact-link-info h4{font-family:var(--font-head);font-size:0.85rem;font-weight:600;margin-bottom:0.15rem}
+.contact-link-info p{font-size:0.78rem;color:var(--muted)}
+.map-placeholder{
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  height:100%;min-height:350px;background:var(--navy3);
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.map-embed{width:100%;height:100%;min-height:380px;filter:grayscale(60%) invert(0.9) hue-rotate(180deg);border:none}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border2);
+  padding:3rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--navy2);
+}
+.footer-logo{
+  font-family:var(--font-head);font-size:1.2rem;font-weight:800;
+  letter-spacing:0.15em;color:var(--white);
+}
+.footer-logo span{color:var(--blue)}
+.footer-copy{font-size:0.75rem;color:var(--muted)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.78rem;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--blue)}
+
+/* WA FLOAT */
+.wa-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:200;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:all 0.3s;
+  animation:float 3s ease-in-out infinite;
+}
+.wa-float:hover{transform:scale(1.1) translateY(-4px);box-shadow:0 8px 30px rgba(37,211,102,0.5)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wa-float svg{width:28px;height:28px;fill:white}
+.wa-tooltip{
+  position:absolute;right:70px;top:50%;transform:translateY(-50%);
+  background:var(--navy3);border:1px solid var(--border);
+  padding:0.4rem 0.9rem;border-radius:100px;
+  font-size:0.72rem;white-space:nowrap;color:var(--white);
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.wa-float:hover .wa-tooltip{opacity:1}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE NAV MENU */
+.mobile-menu{
+  display:none;
+  position:fixed;inset:0;z-index:99;
+  background:rgba(2,11,24,0.98);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  padding:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--font-head);font-size:1.5rem;font-weight:700;
+  letter-spacing:0.1em;color:var(--white);text-decoration:none;
+  transition:color 0.3s;
+}
+.mobile-menu a:hover{color:var(--blue)}
+.mobile-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  section{padding:5rem 2.5rem}
+  .stats-bar{padding:2rem 2.5rem;grid-template-columns:repeat(2,1fr)}
+  nav{padding:1.25rem 2.5rem}
+  nav.scrolled{padding:0.9rem 2.5rem}
+  footer{padding:2rem 2.5rem;flex-direction:column;gap:1.5rem;text-align:center}
+  .footer-links{justify-content:center}
+  .services-grid,.why-grid,.trips-grid,.testimonials-wrap{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .partner-grid{grid-template-columns:repeat(3,1fr)}
+  .specs-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-item.tall{grid-row:span 1}
+  .gallery-item.tall .gallery-img{min-height:220px}
+}
+@media(max-width:640px){
+  section{padding:4rem 1.5rem}
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:0.8rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-ham{display:flex}
+  .stats-bar{padding:2rem 1.5rem;grid-template-columns:repeat(2,1fr)}
+  .stat-item:not(:last-child)::after{display:none}
+  .why-grid,.services-grid,.trips-grid,.testimonials-wrap,.partner-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .specs-grid{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">IM<span>TEV</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Powering Indonesia's Future Mobility</div>
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/6282325216716" class="wa-float" target="_blank" aria-label="Chat WhatsApp IMTEV">
+  <div class="wa-tooltip">Chat dengan kami</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#armada" onclick="closeMobileMenu()">Armada</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#trips" onclick="closeMobileMenu()">Trips</a>
+  <a href="#partnership" onclick="closeMobileMenu()">Partnership</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">IM<span>TEV</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#armada">Armada</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#trips">Trips</a></li>
+    <li><a href="#partnership">Partnership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/6282325216716" class="nav-cta" target="_blank">Book Now</a>
+  <div class="nav-ham" id="navHam" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Electric Mobility Pioneer</div>
+    <h1>
+      Driving Change,
+      <span class="line2">Moving Indonesia Forward</span>
+    </h1>
+    <p class="hero-sub">Premium Electric Mobility Service in Bandung — Teknologi masa depan untuk perjalanan kelas dunia.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/6282325216716" class="btn-primary" target="_blank">Book Now</a>
+      <a href="#partnership" class="btn-outline">Partnership</a>
+    </div>
+  </div>
+
+  <!-- SVG Car silhouette -->
+  <div class="hero-car">
+    <svg viewBox="0 0 700 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground glow -->
+      <ellipse cx="350" cy="185" rx="280" ry="14" fill="rgba(0,200,255,0.08)"/>
+      <!-- Car body -->
+      <path d="M80 155 L100 100 L200 72 L320 62 L440 68 L560 90 L620 115 L630 155 Z" fill="#0a1f38" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+      <!-- Roof -->
+      <path d="M190 100 L240 65 L340 52 L430 58 L510 78 L540 100 Z" fill="#0d2540" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+      <!-- Windows -->
+      <path d="M215 98 L248 68 L330 55 L330 95 Z" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+      <path d="M340 94 L340 54 L425 60 L500 78 L510 94 Z" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+      <!-- Wheels -->
+      <circle cx="175" cy="157" r="30" fill="#061220" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+      <circle cx="175" cy="157" r="18" fill="#041020" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+      <circle cx="175" cy="157" r="6" fill="rgba(0,200,255,0.4)"/>
+      <circle cx="525" cy="157" r="30" fill="#061220" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+      <circle cx="525" cy="157" r="18" fill="#041020" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+      <circle cx="525" cy="157" r="6" fill="rgba(0,200,255,0.4)"/>
+      <!-- Headlights -->
+      <path d="M80 130 L70 140 L85 148 L95 138 Z" fill="rgba(0,200,255,0.6)"/>
+      <path d="M75 130 L55 138 L60 145 L82 137 Z" fill="rgba(0,200,255,0.3)"/>
+      <!-- Tail lights -->
+      <rect x="618" y="128" width="12" height="8" rx="2" fill="rgba(0,200,255,0.5)"/>
+      <rect x="618" y="140" width="12" height="8" rx="2" fill="rgba(255,50,50,0.6)"/>
+      <!-- Door lines -->
+      <line x1="335" y1="95" x2="330" y2="155" stroke="rgba(0,200,255,0.15)" stroke-width="1"/>
+      <line x1="430" y1="90" x2="435" y2="155" stroke="rgba(0,200,255,0.15)" stroke-width="1"/>
+      <!-- Charging port glow -->
+      <circle cx="620" cy="105" r="4" fill="rgba(0,200,255,0.8)"/>
+      <circle cx="620" cy="105" r="8" fill="rgba(0,200,255,0.15)"/>
+    </svg>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar fade-up">
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Electric Vehicle Fleet</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">7+</div>
+    <div class="stat-label">Premium Services</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Gram CO₂ Emission</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Operational Support</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-label">About IMTEV</div>
+      <h2 class="section-title">Indonesian Modern<br>Travel Electric Vehicle</h2>
+      <div class="divider"></div>
+      <p class="section-sub">IMTEV adalah layanan mobilitas modern berbasis kendaraan listrik premium di Bandung. Kami menghadirkan pengalaman perjalanan kelas dunia dengan teknologi ramah lingkungan dan standar pelayanan tertinggi.</p>
+      <div class="services-list">
+        <div class="service-item">Corporate Mobility</div>
+        <div class="service-item">Hotel & Villa Transfer</div>
+        <div class="service-item">One Day Trip Bandung</div>
+        <div class="service-item">Whoosh Transfer Padalarang</div>
+        <div class="service-item">VIP Transportation</div>
+        <div class="service-item">Event Transportation</div>
+      </div>
+      <div class="about-badge-grid" style="margin-top:2.5rem">
+        <div class="about-badge">
+          <div class="about-badge-icon">🌿</div>
+          <h4>Ramah Lingkungan</h4>
+          <p>Zero emisi karbon untuk Bandung yang lebih hijau</p>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-icon">⚡</div>
+          <h4>Hemat Operasional</h4>
+          <p>Biaya perjalanan lebih efisien vs BBM konvensional</p>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-icon">💎</div>
+          <h4>Premium Experience</h4>
+          <p>Standar pelayanan bintang 5 di setiap perjalanan</p>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-icon">🔋</div>
+          <h4>Zero Emission</h4>
+          <p>Armada listrik penuh, tanpa BBM, tanpa polusi</p>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.2s">
+      <div class="about-img-wrap">
+        <div class="about-img-inner">
+          <!-- Detailed EV SVG illustration -->
+          <svg class="ev-illustration" viewBox="0 0 500 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground shadow -->
+            <ellipse cx="250" cy="265" rx="210" ry="12" fill="rgba(0,144,212,0.12)"/>
+            <!-- Car body main -->
+            <path d="M40 205 L65 140 L170 105 L260 95 L350 100 L430 118 L470 148 L480 205 Z" fill="#0a1e35" stroke="rgba(0,200,255,0.35)" stroke-width="1.5"/>
+            <!-- Roof cabin -->
+            <path d="M155 140 L200 105 L278 92 L355 100 L405 122 L415 142 Z" fill="#0d2540"/>
+            <path d="M158 140 L202 107 L277 94 L354 102 L403 122 L413 140 Z" fill="none" stroke="rgba(0,200,255,0.25)" stroke-width="1"/>
+            <!-- Window left -->
+            <path d="M175 138 L208 108 L270 96 L270 136 Z" fill="rgba(0,200,255,0.12)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+            <!-- Window right -->
+            <path d="M283 135 L283 95 L352 101 L398 122 L400 136 Z" fill="rgba(0,200,255,0.12)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+            <!-- Window divider -->
+            <line x1="278" y1="135" x2="275" y2="95" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+            <!-- Sliding door detail -->
+            <line x1="415" y1="140" x2="418" y2="205" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+            <!-- EV door grill left -->
+            <rect x="100" y="160" width="80" height="40" rx="4" fill="none" stroke="rgba(0,200,255,0.12)" stroke-width="1"/>
+            <!-- Panoramic roof line -->
+            <path d="M200 107 L280 94 L353 101" stroke="rgba(0,200,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Front bumper -->
+            <path d="M40 205 L35 200 L30 185 L40 170 L65 155" fill="none" stroke="rgba(0,200,255,0.4)" stroke-width="1.5"/>
+            <!-- Headlight DRL -->
+            <path d="M42 172 L28 178 L25 188 L40 190" fill="rgba(0,200,255,0.5)" stroke="rgba(0,200,255,0.8)" stroke-width="1"/>
+            <!-- Headlight beam -->
+            <path d="M30 183 L5 175 L8 165 L35 172" fill="rgba(0,200,255,0.15)" opacity="0.7"/>
+            <!-- Rear light -->
+            <rect x="470" y="162" width="10" height="12" rx="2" fill="rgba(0,200,255,0.7)"/>
+            <rect x="470" y="178" width="10" height="10" rx="2" fill="rgba(220,50,50,0.7)"/>
+            <!-- IMTEV badge on car -->
+            <rect x="215" y="199" width="70" height="10" rx="2" fill="rgba(0,200,255,0.08)" stroke="rgba(0,200,255,0.3)" stroke-width="0.5"/>
+            <text x="250" y="207" fill="rgba(0,200,255,0.6)" text-anchor="middle" font-size="5" font-family="'Syne',sans-serif" letter-spacing="2" font-weight="700">IMTEV</text>
+            <!-- Wheel left -->
+            <circle cx="130" cy="208" r="32" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="2"/>
+            <circle cx="130" cy="208" r="22" fill="#071828" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+            <circle cx="130" cy="208" r="10" fill="#040f1e" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+            <circle cx="130" cy="208" r="4" fill="rgba(0,200,255,0.6)"/>
+            <!-- Wheel spokes left -->
+            <line x1="130" y1="186" x2="130" y2="196" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <line x1="130" y1="220" x2="130" y2="230" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <line x1="108" y1="208" x2="118" y2="208" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <line x1="142" y1="208" x2="152" y2="208" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <!-- Wheel right -->
+            <circle cx="388" cy="208" r="32" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="2"/>
+            <circle cx="388" cy="208" r="22" fill="#071828" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+            <circle cx="388" cy="208" r="10" fill="#040f1e" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+            <circle cx="388" cy="208" r="4" fill="rgba(0,200,255,0.6)"/>
+            <!-- Wheel spokes right -->
+            <line x1="388" y1="186" x2="388" y2="196" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <line x1="388" y1="220" x2="388" y2="230" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <line x1="366" y1="208" x2="376" y2="208" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <line x1="400" y1="208" x2="410" y2="208" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+            <!-- Charging port -->
+            <circle cx="475" cy="145" r="5" fill="rgba(0,200,255,0.9)"/>
+            <circle cx="475" cy="145" r="9" fill="rgba(0,200,255,0.15)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+            <!-- Lightning bolt EV indicator -->
+            <text x="460" y="75" fill="rgba(0,200,255,0.25)" font-size="40" font-family="sans-serif">⚡</text>
+            <!-- Electric glow beneath -->
+            <ellipse cx="250" cy="242" rx="180" ry="8" fill="rgba(0,144,212,0.08)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why-section" id="why">
+  <div style="text-align:center;max-width:600px;margin:0 auto 0" class="fade-up">
+    <div class="section-label">Keunggulan Kami</div>
+    <h2 class="section-title">Why Choose IMTEV?</h2>
+    <p class="section-sub" style="margin:0 auto">Standar layanan premium dengan teknologi terdepan untuk pengalaman perjalanan yang tak terlupakan.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up" style="transition-delay:0.1s">
+      <div class="why-icon">⚡</div>
+      <h3>Electric Vehicle Premium</h3>
+      <p>Armada kendaraan listrik terkini dengan performa tinggi dan kenyamanan kelas premium.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.15s">
+      <div class="why-icon">🎧</div>
+      <h3>Kabin Nyaman & Senyap</h3>
+      <p>Interior mewah dengan suara mesin yang hampir nol — pengalaman berkendara seperti bersantai di lounge eksklusif.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.2s">
+      <div class="why-icon">👨‍✈️</div>
+      <h3>Driver Profesional</h3>
+      <p>Pengemudi terlatih, berpengalaman, dan berpenampilan profesional di setiap perjalanan.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.25s">
+      <div class="why-icon">🌿</div>
+      <h3>Eco Friendly</h3>
+      <p>Zero emisi karbon. Setiap perjalanan bersama IMTEV adalah kontribusi nyata untuk lingkungan yang lebih baik.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.3s">
+      <div class="why-icon">📱</div>
+      <h3>Modern Technology</h3>
+      <p>Sistem pemesanan digital, tracking real-time, dan pengalaman yang seamless dari booking hingga tiba.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.35s">
+      <div class="why-icon">🏨</div>
+      <h3>Corporate & Hospitality</h3>
+      <p>Solusi mobilitas terpercaya untuk perusahaan, hotel bintang, travel agent, dan event organizer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARMADA -->
+<section id="armada">
+  <div style="text-align:center;max-width:600px;margin:0 auto 4rem" class="fade-up">
+    <div class="section-label">Fleet</div>
+    <h2 class="section-title">Armada IMTEV</h2>
+    <p class="section-sub" style="margin:0 auto">Darion EV — kendaraan listrik premium yang dirancang untuk memberikan pengalaman berkendara terbaik di kelasnya.</p>
+  </div>
+  <div class="armada-wrap fade-up">
+    <div class="armada-visual">
+      <div class="armada-name">Featured Vehicle</div>
+      <div class="armada-model">Darion EV</div>
+      <!-- Large detailed car SVG -->
+      <svg class="darion-svg" viewBox="0 0 700 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glowG" cx="50%" cy="80%" r="50%">
+            <stop offset="0%" stop-color="rgba(0,144,212,0.3)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <!-- Ground glow -->
+        <ellipse cx="350" cy="300" rx="280" ry="18" fill="url(#glowG)"/>
+        <!-- Car body -->
+        <path d="M60 255 L90 175 L210 130 L340 118 L460 122 L570 148 L630 185 L640 255 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.4)" stroke-width="1.5"/>
+        <!-- Roof -->
+        <path d="M195 172 L250 128 L355 115 L455 120 L540 148 L555 172 Z" fill="#0c2240" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+        <!-- Front glass -->
+        <path d="M215 170 L258 130 L348 118 L348 168 Z" fill="rgba(0,200,255,0.14)" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+        <!-- Rear glass -->
+        <path d="M360 167 L360 117 L453 122 L535 148 L542 168 Z" fill="rgba(0,200,255,0.12)" stroke="rgba(0,200,255,0.4)" stroke-width="1.5"/>
+        <!-- Panoramic roof -->
+        <path d="M252 129 L356 116 L453 121" stroke="rgba(0,200,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="252" y="114" width="204" height="8" rx="4" fill="rgba(0,200,255,0.06)" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+        <!-- Window pillar center -->
+        <line x1="355" y1="168" x2="352" y2="118" stroke="rgba(0,200,255,0.6)" stroke-width="2"/>
+        <!-- Side door panel left -->
+        <path d="M92 248 L100 175 L205 175 L210 248 Z" fill="rgba(255,255,255,0.02)" stroke="rgba(0,200,255,0.1)" stroke-width="0.5"/>
+        <!-- Sliding door line -->
+        <line x1="555" y1="170" x2="558" y2="255" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+        <!-- Door handle -->
+        <rect x="440" y="192" width="30" height="5" rx="2.5" fill="rgba(0,200,255,0.3)"/>
+        <rect x="180" y="192" width="25" height="5" rx="2.5" fill="rgba(0,200,255,0.3)"/>
+        <!-- Front bumper detail -->
+        <path d="M62 240 L55 225 L48 205 L58 182 L90 170" fill="none" stroke="rgba(0,200,255,0.5)" stroke-width="2"/>
+        <!-- Front grille EV -->
+        <rect x="58" y="210" width="30" height="35" rx="4" fill="rgba(0,200,255,0.08)" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+        <!-- Headlight assembly -->
+        <path d="M62 190 L45 200 L42 218 L62 220" fill="rgba(0,200,255,0.5)" stroke="rgba(0,200,255,0.8)" stroke-width="1"/>
+        <!-- Headlight DRL strip -->
+        <path d="M62 195 L88 188 L95 192 L88 196 L62 202" fill="rgba(0,200,255,0.3)" stroke="rgba(0,200,255,0.6)" stroke-width="1"/>
+        <!-- Light beam -->
+        <path d="M42 210 L8 198 L12 182 L48 198" fill="rgba(0,200,255,0.08)" opacity="0.6"/>
+        <!-- Rear lights -->
+        <rect x="628" y="195" width="12" height="20" rx="3" fill="rgba(0,200,255,0.8)"/>
+        <rect x="628" y="220" width="12" height="15" rx="3" fill="rgba(220,50,50,0.8)"/>
+        <!-- IMTEV nameplate -->
+        <rect x="280" y="248" width="100" height="12" rx="3" fill="rgba(0,200,255,0.06)" stroke="rgba(0,200,255,0.35)" stroke-width="1"/>
+        <text x="330" y="258" fill="rgba(0,200,255,0.7)" text-anchor="middle" font-size="6" font-family="'Syne',sans-serif" letter-spacing="3" font-weight="800">IMTEV</text>
+        <!-- Charge port -->
+        <circle cx="635" cy="168" r="6" fill="rgba(0,200,255,0.9)"/>
+        <circle cx="635" cy="168" r="12" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+        <!-- Wheel left -->
+        <circle cx="180" cy="258" r="42" fill="#040f1e" stroke="rgba(0,200,255,0.6)" stroke-width="2.5"/>
+        <circle cx="180" cy="258" r="30" fill="#071828" stroke="rgba(0,200,255,0.25)" stroke-width="1.5"/>
+        <circle cx="180" cy="258" r="14" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+        <circle cx="180" cy="258" r="5" fill="rgba(0,200,255,0.8)"/>
+        <!-- Spokes left -->
+        <line x1="180" y1="228" x2="180" y2="244" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="180" y1="272" x2="180" y2="288" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="150" y1="258" x2="166" y2="258" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="194" y1="258" x2="210" y2="258" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="159" y1="237" x2="169" y2="247" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+        <line x1="191" y1="269" x2="201" y2="279" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+        <!-- Wheel right -->
+        <circle cx="520" cy="258" r="42" fill="#040f1e" stroke="rgba(0,200,255,0.6)" stroke-width="2.5"/>
+        <circle cx="520" cy="258" r="30" fill="#071828" stroke="rgba(0,200,255,0.25)" stroke-width="1.5"/>
+        <circle cx="520" cy="258" r="14" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+        <circle cx="520" cy="258" r="5" fill="rgba(0,200,255,0.8)"/>
+        <!-- Spokes right -->
+        <line x1="520" y1="228" x2="520" y2="244" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="520" y1="272" x2="520" y2="288" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="490" y1="258" x2="506" y2="258" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="534" y1="258" x2="550" y2="258" stroke="rgba(0,200,255,0.4)" stroke-width="2"/>
+        <line x1="499" y1="237" x2="509" y2="247" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+        <line x1="531" y1="269" x2="541" y2="279" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+        <!-- Electric symbol -->
+        <text x="350" y="85" fill="rgba(0,200,255,0.08)" font-size="55" font-family="sans-serif" text-anchor="middle">⚡</text>
+        <!-- Circuit lines decorative -->
+        <path d="M650 50 L650 80 L680 80" stroke="rgba(0,200,255,0.1)" stroke-width="1" fill="none"/>
+        <circle cx="680" cy="80" r="3" fill="rgba(0,200,255,0.2)"/>
+        <path d="M20 50 L20 80 L-5 80" stroke="rgba(0,200,255,0.1)" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-card fade-up">
+        <div class="spec-icon">👥</div>
+        <div class="spec-val">7-8</div>
+        <div class="spec-label">Kapasitas Penumpang</div>
+      </div>
+      <div class="spec-card fade-up" style="transition-delay:0.1s">
+        <div class="spec-icon">🚪</div>
+        <div class="spec-val">Electric</div>
+        <div class="spec-label">Sliding Door</div>
+      </div>
+      <div class="spec-card fade-up" style="transition-delay:0.2s">
+        <div class="spec-icon">🪟</div>
+        <div class="spec-val">Panoramic</div>
+        <div class="spec-label">Cabin View</div>
+      </div>
+      <div class="spec-card fade-up" style="transition-delay:0.3s">
+        <div class="spec-icon">🔇</div>
+        <div class="spec-val">Silent</div>
+        <div class="spec-label">Zero Engine Noise</div>
+      </div>
+    </div>
+
+    <div class="compare-bar fade-up">
+      <div class="compare-title">Perbandingan Biaya: Listrik vs BBM</div>
+      <div class="compare-row">
+        <div class="compare-label">Darion EV ⚡</div>
+        <div class="compare-track"><div class="compare-fill fill-ev" style="width:32%"></div></div>
+        <div class="compare-val ev">Rp 32rb/100km</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">MPV BBM ⛽</div>
+        <div class="compare-track"><div class="compare-fill fill-bbm" style="width:100%"></div></div>
+        <div class="compare-val bbm">Rp 120rb/100km</div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem">💡 Hemat hingga <strong style="color:var(--blue)">73%</strong> biaya bahan bakar dibanding kendaraan BBM konvensional</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="fade-up" style="max-width:600px">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Layanan Premium IMTEV</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Solusi mobilitas lengkap untuk setiap kebutuhan perjalanan Anda — dari corporate hingga leisure.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up" style="transition-delay:0.05s">
+      <span class="service-icon">🗺️</span>
+      <div class="service-num">01</div>
+      <h3>One Day Trip Bandung</h3>
+      <p>Eksplorasi destinasi terbaik Bandung — Lembang, Ciwidey, Pengalengan — dalam satu hari penuh dengan armada premium.</p>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.1s">
+      <span class="service-icon">🏢</span>
+      <div class="service-num">02</div>
+      <h3>Corporate Mobility</h3>
+      <p>Layanan transportasi profesional untuk kebutuhan bisnis, kunjungan klien, dan mobilitas tim perusahaan.</p>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.15s">
+      <span class="service-icon">🏨</span>
+      <div class="service-num">03</div>
+      <h3>Hotel Transfer</h3>
+      <p>Layanan antar-jemput premium dari/ke hotel, villa, dan resort di seluruh area Bandung dan sekitarnya.</p>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.2s">
+      <span class="service-icon">💒</span>
+      <div class="service-num">04</div>
+      <h3>Wedding & Event</h3>
+      <p>Transportasi eksklusif untuk pernikahan, gala dinner, launching produk, dan berbagai acara spesial.</p>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.25s">
+      <span class="service-icon">🚄</span>
+      <div class="service-num">05</div>
+      <h3>Whoosh Transfer</h3>
+      <p>Shuttle premium dari Stasiun Whoosh Padalarang ke hotel, destinasi wisata, dan pusat kota Bandung.</p>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.3s">
+      <span class="service-icon">🌄</span>
+      <div class="service-num">06</div>
+      <h3>Private Tour</h3>
+      <p>Tur privat eksklusif ke Lembang, Ciwidey, dan destinasi premium Bandung lainnya dengan itinerary custom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ONE DAY TRIPS -->
+<section id="trips">
+  <div style="text-align:center;max-width:600px;margin:0 auto" class="fade-up">
+    <div class="section-label">One Day Trip</div>
+    <h2 class="section-title">Paket Wisata Premium</h2>
+    <p class="section-sub" style="margin:0 auto">Nikmati keindahan alam Bandung dengan kenyamanan armada listrik premium kami.</p>
+  </div>
+  <div class="trips-grid">
+    <!-- Trip 1: Lembang -->
+    <div class="trip-card fade-up" style="transition-delay:0.05s">
+      <div class="trip-img">
+        <div class="trip-img-bg" style="background:linear-gradient(160deg,#041828 0%,#0a2e18 50%,#062215 100%)"></div>
+        <svg viewBox="0 0 300 200" width="300" style="position:relative;z-index:1;opacity:0.7">
+          <!-- Pine forest scene -->
+          <rect width="300" height="200" fill="none"/>
+          <!-- Sky gradient -->
+          <rect width="300" height="130" fill="rgba(5,15,30,0.8)"/>
+          <!-- Moon -->
+          <circle cx="240" cy="40" r="20" fill="rgba(200,225,255,0.15)" stroke="rgba(200,225,255,0.2)" stroke-width="1"/>
+          <!-- Stars -->
+          <circle cx="50" cy="25" r="1" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="120" cy="15" r="1.5" fill="rgba(255,255,255,0.8)"/>
+          <circle cx="180" cy="35" r="1" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="80" cy="55" r="1" fill="rgba(255,255,255,0.4)"/>
+          <!-- Pine trees -->
+          <polygon points="40,130 20,85 60,85" fill="#062015"/>
+          <polygon points="40,120 15,72 65,72" fill="#081f14"/>
+          <polygon points="70,130 52,90 88,90" fill="#071c12"/>
+          <polygon points="70,118 48,76 92,76" fill="#091e13"/>
+          <polygon points="100,130 80,88 120,88" fill="#062015"/>
+          <polygon points="220,130 200,85 240,85" fill="#062015"/>
+          <polygon points="250,130 230,88 270,88" fill="#071c12"/>
+          <polygon points="280,130 260,90 300,90" fill="#062015"/>
+          <!-- Ground -->
+          <rect y="130" width="300" height="70" fill="#041008"/>
+          <!-- Road/path -->
+          <ellipse cx="150" cy="175" rx="60" ry="12" fill="rgba(0,200,255,0.06)"/>
+          <!-- Fog effect -->
+          <rect y="125" width="300" height="20" fill="rgba(150,200,150,0.04)"/>
+          <!-- EV headlights -->
+          <circle cx="130" cy="155" r="8" fill="rgba(0,200,255,0.3)"/>
+          <circle cx="170" cy="155" r="8" fill="rgba(0,200,255,0.3)"/>
+        </svg>
+      </div>
+      <div class="trip-body">
+        <div class="trip-tag">Paket Highland</div>
+        <h3>Highland Vibes — Lembang</h3>
+        <p>Jelajahi Farmhouse, Floating Market, Gunung Tangkuban Perahu, dan panorama highland Lembang yang memukau.</p>
+        <div class="trip-meta">
+          <span>Full Day</span>
+          <span>8 Pax</span>
+          <span>Zero Emission</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip 2: Ciwidey -->
+    <div class="trip-card fade-up" style="transition-delay:0.15s">
+      <div class="trip-img">
+        <div class="trip-img-bg" style="background:linear-gradient(160deg,#041828 0%,#1a1205 50%,#0f0a02 100%)"></div>
+        <svg viewBox="0 0 300 200" width="300" style="position:relative;z-index:1;opacity:0.7">
+          <!-- Volcanic crater scene -->
+          <rect width="300" height="200" fill="none"/>
+          <!-- Sky -->
+          <rect width="300" height="110" fill="rgba(8,5,25,0.9)"/>
+          <!-- Crater glow -->
+          <ellipse cx="150" cy="110" rx="120" ry="25" fill="rgba(255,140,0,0.06)"/>
+          <!-- Volcanic mountain -->
+          <polygon points="0,200 150,40 300,200" fill="#0f0a05"/>
+          <polygon points="50,200 150,65 250,200" fill="#130d06"/>
+          <!-- Crater -->
+          <ellipse cx="150" cy="70" rx="30" ry="8" fill="rgba(255,80,0,0.15)" stroke="rgba(255,120,0,0.3)" stroke-width="1"/>
+          <!-- Sulfur steam -->
+          <ellipse cx="150" cy="55" rx="10" ry="15" fill="rgba(255,220,100,0.06)"/>
+          <ellipse cx="140" cy="45" rx="8" ry="12" fill="rgba(255,200,80,0.04)"/>
+          <!-- Kawah Putih lake reflection -->
+          <ellipse cx="150" cy="150" rx="80" ry="20" fill="rgba(150,200,200,0.1)" stroke="rgba(150,200,255,0.2)" stroke-width="1"/>
+          <!-- Ground -->
+          <rect y="130" width="300" height="70" fill="rgba(10,8,3,0.9)"/>
+        </svg>
+      </div>
+      <div class="trip-body">
+        <div class="trip-tag">Paket Volcanic</div>
+        <h3>Volcanic Escape — Ciwidey</h3>
+        <p>Wisata mistis Kawah Putih, Situ Patenggang, dan kebun teh Rancabali yang mempesona di selatan Bandung.</p>
+        <div class="trip-meta">
+          <span>Full Day</span>
+          <span>8 Pax</span>
+          <span>Zero Emission</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip 3: Pengalengan -->
+    <div class="trip-card fade-up" style="transition-delay:0.25s">
+      <div class="trip-img">
+        <div class="trip-img-bg" style="background:linear-gradient(160deg,#041828 0%,#051a0e 50%,#031408 100%)"></div>
+        <svg viewBox="0 0 300 200" width="300" style="position:relative;z-index:1;opacity:0.7">
+          <!-- Tea plantation scene -->
+          <rect width="300" height="200" fill="none"/>
+          <!-- Sky -->
+          <rect width="300" height="100" fill="rgba(4,10,20,0.95)"/>
+          <!-- Milky way / stars cluster -->
+          <ellipse cx="150" cy="50" rx="100" ry="30" fill="rgba(150,180,255,0.04)"/>
+          <circle cx="80" cy="30" r="1" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="130" cy="20" r="1.5" fill="rgba(255,255,255,0.8)"/>
+          <circle cx="200" cy="40" r="1" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="240" cy="15" r="1" fill="rgba(255,255,255,0.7)"/>
+          <!-- Mountain silhouette -->
+          <polygon points="0,100 80,55 160,100" fill="#040c0a"/>
+          <polygon points="140,100 220,50 300,100" fill="#050e0c"/>
+          <!-- Rolling tea hills -->
+          <path d="M0,140 Q75,105 150,120 Q225,135 300,110 L300,200 L0,200 Z" fill="#061006"/>
+          <path d="M0,160 Q75,140 150,150 Q225,160 300,145 L300,200 L0,200 Z" fill="#071208"/>
+          <!-- Tea bush texture -->
+          <circle cx="50" cy="148" r="6" fill="rgba(20,60,20,0.8)"/>
+          <circle cx="80" cy="142" r="7" fill="rgba(15,50,15,0.8)"/>
+          <circle cx="120" cy="145" r="5" fill="rgba(20,55,20,0.8)"/>
+          <circle cx="200" cy="140" r="6" fill="rgba(15,50,15,0.8)"/>
+          <circle cx="240" cy="143" r="7" fill="rgba(20,60,20,0.8)"/>
+          <!-- Lake Cileunca reflection -->
+          <ellipse cx="150" cy="175" rx="50" ry="10" fill="rgba(0,100,150,0.15)" stroke="rgba(0,150,200,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="trip-body">
+        <div class="trip-tag">Paket Premium</div>
+        <h3>Highland Premium — Pengalengan</h3>
+        <p>Eksplorasi Situ Cileunca, perkebunan teh Malabar, dan keindahan highlands tersembunyi Pengalengan.</p>
+        <div class="trip-meta">
+          <span>Full Day</span>
+          <span>8 Pax</span>
+          <span>Zero Emission</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIP -->
+<section class="partnership-section" id="partnership">
+  <div style="text-align:center;max-width:600px;margin:0 auto" class="fade-up">
+    <div class="section-label">Kolaborasi</div>
+    <h2 class="section-title">Become Our Mobility Partner</h2>
+    <p class="section-sub" style="margin:0 auto">Bergabunglah bersama ekosistem mobilitas listrik premium terdepan di Bandung.</p>
+  </div>
+  <div class="partner-grid">
+    <div class="partner-card fade-up" style="transition-delay:0.05s">
+      <span class="partner-icon">🏨</span>
+      <h4>Hotel</h4>
+    </div>
+    <div class="partner-card fade-up" style="transition-delay:0.1s">
+      <span class="partner-icon">🏡</span>
+      <h4>Villa</h4>
+    </div>
+    <div class="partner-card fade-up" style="transition-delay:0.15s">
+      <span class="partner-icon">✈️</span>
+      <h4>Travel Agent</h4>
+    </div>
+    <div class="partner-card fade-up" style="transition-delay:0.2s">
+      <span class="partner-icon">🎪</span>
+      <h4>Event Organizer</h4>
+    </div>
+    <div class="partner-card fade-up" style="transition-delay:0.25s">
+      <span class="partner-icon">🏢</span>
+      <h4>Corporate</h4>
+    </div>
+  </div>
+  <div class="partner-cta fade-up">
+    <h2>Let's Collaborate With IMTEV</h2>
+    <p>Kami membuka kemitraan strategis untuk hotel, villa, travel agent, event organizer, dan perusahaan yang ingin menghadirkan layanan transportasi premium ramah lingkungan untuk klien dan tamu mereka.</p>
+    <a href="https://wa.me/6282325216716?text=Halo%20IMTEV%2C%20saya%20ingin%20berdiskusi%20mengenai%20partnership" class="btn-primary" target="_blank">Hubungi Kami Sekarang</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:var(--navy2)">
+  <div class="fade-up" style="max-width:600px">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">Cinematic Journey</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <!-- Gallery item 1: Tall - EV night -->
+    <div class="gallery-item tall fade-up">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#020c1c,#041020,#061830);align-items:stretch">
+        <svg viewBox="0 0 300 460" width="100%" height="100%" style="display:block">
+          <rect width="300" height="460" fill="#030e1e"/>
+          <!-- City lights background -->
+          <circle cx="50" cy="80" r="3" fill="rgba(255,220,100,0.4)"/>
+          <circle cx="100" cy="60" r="2" fill="rgba(255,200,80,0.3)"/>
+          <circle cx="200" cy="90" r="2.5" fill="rgba(255,220,100,0.4)"/>
+          <circle cx="250" cy="70" r="2" fill="rgba(0,200,255,0.4)"/>
+          <circle cx="170" cy="50" r="1.5" fill="rgba(255,255,255,0.5)"/>
+          <!-- Ground reflection -->
+          <rect y="350" width="300" height="110" fill="rgba(0,5,15,0.9)"/>
+          <ellipse cx="150" cy="360" rx="140" ry="15" fill="rgba(0,144,212,0.12)"/>
+          <!-- Car at night -->
+          <path d="M30 340 L55 285 L140 260 L200 258 L255 265 L285 285 L290 340 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <path d="M128 282 L160 262 L200 258 L235 265 L255 280 L258 285 L130 285 Z" fill="#0c2240"/>
+          <path d="M140 283 L164 263 L198 259 L198 282 Z" fill="rgba(0,200,255,0.15)" stroke="rgba(0,200,255,0.5)" stroke-width="1"/>
+          <path d="M208 282 L208 258 L233 265 L252 281 Z" fill="rgba(0,200,255,0.12)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <!-- Headlights glow on ground -->
+          <ellipse cx="50" cy="340" rx="40" ry="15" fill="rgba(0,200,255,0.08)"/>
+          <path d="M35 310 L5 300 L8 288 L40 300" fill="rgba(0,200,255,0.1)"/>
+          <path d="M35 316 L30 312 L15 306" stroke="rgba(0,200,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Wheel -->
+          <circle cx="100" cy="341" r="26" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="2"/>
+          <circle cx="100" cy="341" r="16" fill="#071828" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+          <circle cx="100" cy="341" r="5" fill="rgba(0,200,255,0.7)"/>
+          <circle cx="250" cy="341" r="26" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="2"/>
+          <circle cx="250" cy="341" r="16" fill="#071828" stroke="rgba(0,200,255,0.2)" stroke-width="1"/>
+          <circle cx="250" cy="341" r="5" fill="rgba(0,200,255,0.7)"/>
+          <!-- Reflection on wet road -->
+          <path d="M30 380 L55 355 L140 348 L200 346 L255 353 L285 368 L290 385 Z" fill="rgba(0,144,212,0.08)" stroke="rgba(0,200,255,0.1)" stroke-width="0.5"/>
+          <!-- Caption bg -->
+          <rect y="420" width="300" height="40" fill="rgba(0,5,20,0.8)"/>
+          <text x="150" y="445" fill="rgba(0,200,255,0.8)" text-anchor="middle" font-size="9" font-family="'Syne',sans-serif" letter-spacing="2" font-weight="600">DARION EV — NIGHT DRIVE</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-caption">Darion EV — Night Drive Bandung</span></div>
+    </div>
+
+    <!-- Gallery item 2 -->
+    <div class="gallery-item fade-up" style="transition-delay:0.1s">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#020812,#040c18)">
+        <svg viewBox="0 0 300 220" width="300">
+          <!-- Bandung cityscape at night -->
+          <rect width="300" height="220" fill="#020a18"/>
+          <!-- Buildings silhouette -->
+          <rect x="0" y="80" width="30" height="140" fill="#030d1e"/>
+          <rect x="25" y="60" width="40" height="160" fill="#040f22"/>
+          <rect x="60" y="90" width="25" height="130" fill="#031020"/>
+          <rect x="80" y="50" width="35" height="170" fill="#040e1f"/>
+          <rect x="110" y="70" width="20" height="150" fill="#030d1e"/>
+          <rect x="160" y="65" width="30" height="155" fill="#040f22"/>
+          <rect x="185" y="45" width="45" height="175" fill="#041120"/>
+          <rect x="225" y="75" width="25" height="145" fill="#030d1e"/>
+          <rect x="245" y="55" width="55" height="165" fill="#040f22"/>
+          <!-- Building windows -->
+          <rect x="30" y="70" width="4" height="3" fill="rgba(255,220,100,0.5)"/>
+          <rect x="36" y="70" width="4" height="3" fill="rgba(255,220,100,0.3)"/>
+          <rect x="30" y="78" width="4" height="3" fill="rgba(255,220,100,0.4)"/>
+          <rect x="86" y="60" width="5" height="4" fill="rgba(255,220,100,0.5)"/>
+          <rect x="94" y="60" width="5" height="4" fill="rgba(0,200,255,0.5)"/>
+          <rect x="86" y="70" width="5" height="4" fill="rgba(255,220,100,0.3)"/>
+          <rect x="191" y="55" width="6" height="4" fill="rgba(0,200,255,0.6)"/>
+          <rect x="200" y="55" width="6" height="4" fill="rgba(255,220,100,0.4)"/>
+          <rect x="252" y="65" width="6" height="4" fill="rgba(0,200,255,0.5)"/>
+          <rect x="261" y="65" width="6" height="4" fill="rgba(255,220,100,0.5)"/>
+          <!-- Road -->
+          <rect y="185" width="300" height="35" fill="#020912"/>
+          <!-- Street lights -->
+          <line x1="75" y1="120" x2="75" y2="185" stroke="rgba(255,220,100,0.2)" stroke-width="1"/>
+          <circle cx="75" cy="120" r="5" fill="rgba(255,220,100,0.3)"/>
+          <line x1="225" y1="120" x2="225" y2="185" stroke="rgba(255,220,100,0.2)" stroke-width="1"/>
+          <circle cx="225" cy="120" r="5" fill="rgba(255,220,100,0.3)"/>
+          <!-- EV driving -->
+          <path d="M85 178 L98 162 L155 158 L195 162 L205 172 L205 185 L85 185 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <circle cx="108" cy="185" r="12" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <circle cx="185" cy="185" r="12" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <!-- Neon glow strip -->
+          <rect y="185" width="300" height="2" fill="rgba(0,144,212,0.2)"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-caption">Bandung Night City</span></div>
+    </div>
+
+    <!-- Gallery item 3 -->
+    <div class="gallery-item fade-up" style="transition-delay:0.15s">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#020c10,#041810,#031208)">
+        <svg viewBox="0 0 300 220" width="300">
+          <!-- Lembang pine forest -->
+          <rect width="300" height="220" fill="#020c0a"/>
+          <!-- Sky with stars -->
+          <rect width="300" height="110" fill="rgba(3,8,18,0.9)"/>
+          <circle cx="40" cy="20" r="1" fill="rgba(255,255,255,0.7)"/>
+          <circle cx="90" cy="35" r="1.5" fill="rgba(255,255,255,0.8)"/>
+          <circle cx="150" cy="15" r="1" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="210" cy="28" r="1" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="260" cy="18" r="1.5" fill="rgba(255,255,255,0.7)"/>
+          <!-- Moon glow -->
+          <circle cx="250" cy="35" r="18" fill="rgba(200,220,255,0.12)" stroke="rgba(200,220,255,0.15)" stroke-width="1"/>
+          <circle cx="250" cy="35" r="12" fill="rgba(200,220,255,0.08)"/>
+          <!-- Pine trees -->
+          <polygon points="20,220 0,155 40,155" fill="#031008"/>
+          <polygon points="20,205 -5,140 45,140" fill="#041209"/>
+          <polygon points="55,220 35,158 75,158" fill="#041008"/>
+          <polygon points="55,205 30,142 80,142" fill="#051209"/>
+          <polygon points="90,220 70,160 110,160" fill="#031008"/>
+          <polygon points="200,220 180,158 220,158" fill="#041008"/>
+          <polygon points="235,220 215,155 255,155" fill="#031008"/>
+          <polygon points="270,220 250,160 290,160" fill="#051209"/>
+          <!-- Mist -->
+          <rect y="110" width="300" height="25" fill="rgba(100,150,120,0.06)"/>
+          <!-- Forest floor -->
+          <rect y="135" width="300" height="85" fill="#020d06"/>
+          <!-- Path with EV glow -->
+          <ellipse cx="150" cy="195" rx="70" ry="12" fill="rgba(0,200,255,0.06)"/>
+          <!-- Small EV in forest -->
+          <path d="M110 188 L118 178 L152 175 L175 178 L180 185 L180 195 L110 195 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <circle cx="125" cy="195" r="9" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <circle cx="165" cy="195" r="9" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-caption">Lembang Pine Forest Tour</span></div>
+    </div>
+
+    <!-- Gallery item 4 -->
+    <div class="gallery-item fade-up" style="transition-delay:0.2s">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#0a1828,#041020)">
+        <svg viewBox="0 0 300 220" width="300">
+          <!-- Hotel Transfer scene -->
+          <rect width="300" height="220" fill="#061525"/>
+          <!-- Hotel facade -->
+          <rect x="50" y="20" width="200" height="160" fill="#081c35" stroke="rgba(0,200,255,0.15)" stroke-width="1"/>
+          <!-- Hotel windows grid -->
+          <rect x="65" y="35" width="20" height="15" fill="rgba(255,220,100,0.4)"/>
+          <rect x="92" y="35" width="20" height="15" fill="rgba(255,220,100,0.25)"/>
+          <rect x="119" y="35" width="20" height="15" fill="rgba(255,220,100,0.45)"/>
+          <rect x="146" y="35" width="20" height="15" fill="rgba(0,200,255,0.3)"/>
+          <rect x="173" y="35" width="20" height="15" fill="rgba(255,220,100,0.3)"/>
+          <rect x="65" y="58" width="20" height="15" fill="rgba(255,220,100,0.3)"/>
+          <rect x="92" y="58" width="20" height="15" fill="rgba(0,200,255,0.35)"/>
+          <rect x="119" y="58" width="20" height="15" fill="rgba(255,220,100,0.4)"/>
+          <rect x="146" y="58" width="20" height="15" fill="rgba(255,220,100,0.25)"/>
+          <rect x="173" y="58" width="20" height="15" fill="rgba(255,220,100,0.45)"/>
+          <rect x="65" y="81" width="20" height="15" fill="rgba(0,200,255,0.3)"/>
+          <rect x="92" y="81" width="20" height="15" fill="rgba(255,220,100,0.4)"/>
+          <rect x="119" y="81" width="20" height="15" fill="rgba(255,220,100,0.3)"/>
+          <rect x="146" y="81" width="20" height="15" fill="rgba(255,220,100,0.35)"/>
+          <rect x="173" y="81" width="20" height="15" fill="rgba(0,200,255,0.25)"/>
+          <!-- Hotel entrance -->
+          <rect x="115" y="135" width="70" height="45" fill="#071220" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+          <!-- Hotel sign -->
+          <rect x="95" y="22" width="110" height="12" fill="rgba(0,200,255,0.08)" stroke="rgba(0,200,255,0.3)" stroke-width="0.5"/>
+          <text x="150" y="31" fill="rgba(0,200,255,0.6)" text-anchor="middle" font-size="6" font-family="'Syne',sans-serif" letter-spacing="2" font-weight="700">GRAND HOTEL</text>
+          <!-- Porte cochere -->
+          <path d="M80,135 L80,120 L220,120 L220,135" fill="none" stroke="rgba(0,200,255,0.25)" stroke-width="1"/>
+          <!-- IMTEV car at hotel -->
+          <path d="M60 205 L72 190 L130 186 L180 189 L192 198 L192 210 L60 210 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <circle cx="82" cy="210" r="12" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <circle cx="172" cy="210" r="12" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <!-- Car glow -->
+          <ellipse cx="126" cy="215" rx="70" ry="5" fill="rgba(0,144,212,0.12)"/>
+          <!-- Doorman? -->
+          <line x1="210" y1="180" x2="210" y2="208" stroke="rgba(255,255,255,0.15)" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-caption">Premium Hotel Transfer</span></div>
+    </div>
+
+    <!-- Gallery item 5 -->
+    <div class="gallery-item fade-up" style="transition-delay:0.25s">
+      <div class="gallery-img" style="background:#02080f">
+        <svg viewBox="0 0 300 220" width="300">
+          <!-- Corporate mobility scene -->
+          <rect width="300" height="220" fill="#020c1c"/>
+          <!-- Modern office building -->
+          <rect x="60" y="10" width="180" height="180" fill="#04111f" stroke="rgba(0,200,255,0.12)" stroke-width="1"/>
+          <!-- Glass facade grid -->
+          <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="140" y1="10" x2="140" y2="190" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="180" y1="10" x2="180" y2="190" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="220" y1="10" x2="220" y2="190" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="60" y1="45" x2="240" y2="45" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="60" y1="80" x2="240" y2="80" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="60" y1="115" x2="240" y2="115" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <line x1="60" y1="150" x2="240" y2="150" stroke="rgba(0,200,255,0.08)" stroke-width="0.5"/>
+          <!-- Lit floors -->
+          <rect x="61" y="46" width="38" height="33" fill="rgba(0,200,255,0.08)"/>
+          <rect x="141" y="81" width="38" height="33" fill="rgba(255,220,100,0.06)"/>
+          <rect x="181" y="11" width="38" height="33" fill="rgba(0,200,255,0.1)"/>
+          <rect x="61" y="116" width="78" height="33" fill="rgba(0,200,255,0.06)"/>
+          <!-- Company logo area top -->
+          <rect x="90" y="18" width="120" height="20" fill="rgba(0,200,255,0.06)" stroke="rgba(0,200,255,0.2)" stroke-width="0.5"/>
+          <text x="150" y="31" fill="rgba(0,200,255,0.5)" text-anchor="middle" font-size="6" font-family="'Syne',sans-serif" letter-spacing="2">CORPORATE HQ</text>
+          <!-- Road -->
+          <rect y="195" width="300" height="25" fill="#010912"/>
+          <!-- Executive EVs lined up -->
+          <path d="M30 210 L40 200 L90 197 L120 200 L125 207 L125 215 L30 215 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <circle cx="48" cy="215" r="9" fill="#040f1e" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <circle cx="107" cy="215" r="9" fill="#040f1e" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <path d="M145 210 L155 200 L205 197 L235 200 L240 207 L240 215 L145 215 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <circle cx="163" cy="215" r="9" fill="#040f1e" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+          <circle cx="222" cy="215" r="9" fill="#040f1e" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-caption">Corporate Mobility Fleet</span></div>
+    </div>
+
+    <!-- Gallery item 6 -->
+    <div class="gallery-item fade-up" style="transition-delay:0.3s">
+      <div class="gallery-img" style="background:#020a10">
+        <svg viewBox="0 0 300 220" width="300">
+          <!-- Family trip happy scene -->
+          <rect width="300" height="220" fill="#020c10"/>
+          <!-- Green hills -->
+          <path d="M0,160 Q75,100 150,130 Q225,160 300,110 L300,220 L0,220 Z" fill="#041008"/>
+          <path d="M0,180 Q75,155 150,165 Q225,175 300,155 L300,220 L0,220 Z" fill="#061410"/>
+          <!-- Sky -->
+          <rect width="300" height="130" fill="rgba(3,10,22,0.95)"/>
+          <!-- Sunrise/sunset glow -->
+          <ellipse cx="150" cy="130" rx="200" ry="60" fill="rgba(0,144,212,0.05)"/>
+          <ellipse cx="150" cy="130" rx="80" ry="20" fill="rgba(0,200,255,0.06)"/>
+          <!-- Stars -->
+          <circle cx="30" cy="25" r="1" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.8)"/>
+          <circle cx="200" cy="30" r="1" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="270" cy="20" r="1" fill="rgba(255,255,255,0.7)"/>
+          <!-- Road through hills -->
+          <path d="M100,220 L115,170 L185,170 L200,220 Z" fill="rgba(0,200,255,0.04)" stroke="rgba(0,200,255,0.1)" stroke-width="0.5"/>
+          <!-- Family EV on road -->
+          <path d="M85 195 L98 180 L155 176 L195 180 L205 190 L205 205 L85 205 Z" fill="#0a1e36" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <path d="M130 180 L148 168 L168 168 L180 176 L180 180 L130 180 Z" fill="#0c2240" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+          <circle cx="108" cy="205" r="14" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <circle cx="182" cy="205" r="14" fill="#040f1e" stroke="rgba(0,200,255,0.5)" stroke-width="1.5"/>
+          <!-- Road glow beneath EV -->
+          <ellipse cx="145" cy="212" rx="65" ry="6" fill="rgba(0,144,212,0.15)"/>
+          <!-- Happy faces in window -->
+          <circle cx="138" cy="177" r="4" fill="rgba(255,220,180,0.4)" stroke="rgba(255,200,150,0.3)" stroke-width="0.5"/>
+          <circle cx="155" cy="176" r="4" fill="rgba(255,220,180,0.4)" stroke="rgba(255,200,150,0.3)" stroke-width="0.5"/>
+          <circle cx="172" cy="177" r="4" fill="rgba(255,220,180,0.4)" stroke="rgba(255,200,150,0.3)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-caption">Family Trip Adventure</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div style="text-align:center;max-width:600px;margin:0 auto" class="fade-up">
+    <div class="section-label">Testimonial</div>
+    <h2 class="section-title">Kata Mereka tentang IMTEV</h2>
+    <p class="section-sub" style="margin:0 auto">Kepuasan pelanggan adalah prioritas utama kami di setiap perjalanan.</p>
+  </div>
+  <div class="testimonials-wrap">
+    <div class="testi-card fade-up" style="transition-delay:0.05s">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="testi-text">"Pengalaman luar biasa! Kabin Darion EV sangat nyaman dan senyap. Tamu hotel kami sangat terkesan dengan layanan transfer premium dari IMTEV."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">RH</div>
+        <div class="testi-info">
+          <h4>Rizky Handoko</h4>
+          <p>GM Hotel Bintang 5, Bandung</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.1s">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="testi-text">"One day trip ke Lembang dengan IMTEV sungguh berbeda. Drivernya profesional, mobilnya mewah dan ramah lingkungan. Recommended banget!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AS</div>
+        <div class="testi-info">
+          <h4>Anisa Septiani</h4>
+          <p>Travel Enthusiast, Jakarta</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.15s">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="testi-text">"Kami menggunakan IMTEV untuk corporate event kami. Layanannya sangat profesional dan kendaraan listriknya memberikan kesan premium. Partner terpercaya!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">BD</div>
+        <div class="testi-info">
+          <h4>Budi Dharma</h4>
+          <p>Head of Operations, Startup Tech</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.2s">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="testi-text">"Transfer dari Whoosh Padalarang ke hotel sangat smooth! Tepat waktu, sopir ramah, dan mobilnya enak banget. Pasti pakai IMTEV lagi!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">MW</div>
+        <div class="testi-info">
+          <h4>Mia Wulandari</h4>
+          <p>Frequent Traveler, Surabaya</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.25s">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="testi-text">"Paket wedding transportation dari IMTEV perfect! Konsep eco-luxury wedding kami makin berkesan dengan armada Darion EV yang elegan."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">DP</div>
+        <div class="testi-info">
+          <h4>Dian Pratiwi</h4>
+          <p>Bride, Wedding 2024</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.3s">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="testi-text">"Sebagai travel agent, IMTEV adalah partner terbaik untuk paket wisata Bandung. Tamu kami selalu puas dan minta pakai IMTEV lagi di kunjungan berikutnya."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">FN</div>
+        <div class="testi-info">
+          <h4>Farhan Nugraha</h4>
+          <p>Owner, Premium Travel Agency</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <div class="section-label">Contact Us</div>
+      <h2>Hubungi IMTEV Sekarang</h2>
+      <div class="divider"></div>
+      <p style="color:var(--off);font-weight:300;line-height:1.75;max-width:420px">
+        Siap memberikan layanan mobilitas listrik premium terbaik untuk Anda. Hubungi kami melalui berbagai channel untuk booking, konsultasi, atau partnership.
+      </p>
+      <div class="contact-links">
+        <a href="https://wa.me/6282325216716" class="contact-link" target="_blank">
+          <div class="contact-link-icon icon-wa">📱</div>
+          <div class="contact-link-info">
+            <h4>WhatsApp</h4>
+            <p>0823-2521-6716 — Fast Response 24/7</p>
+          </div>
+        </a>
+        <a href="https://instagram.com/IMTEVIndonesia" class="contact-link" target="_blank">
+          <div class="contact-link-icon icon-ig">📸</div>
+          <div class="contact-link-info">
+            <h4>Instagram</h4>
+            <p>@IMTEVIndonesia</p>
+          </div>
+        </a>
+        <a href="https://tiktok.com/@IMTEVIndonesia" class="contact-link" target="_blank">
+          <div class="contact-link-icon icon-tt">🎵</div>
+          <div class="contact-link-info">
+            <h4>TikTok</h4>
+            <p>@IMTEVIndonesia</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.2s">
+      <div class="map-placeholder">
+        <iframe
+          class="map-embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56470393916!2d107.5308844!3d-6.9174968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a1f93d3e815b2!2sBandung%2C%20Kota%20Bandung%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="IMTEV - Bandung Location"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">IM<span>TEV</span></div>
+  <div class="footer-copy">© 2025 IMTEV — Indonesian Modern Travel Electric Vehicle. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#partnership">Partnership</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hide')},2000);
+});
+
+// NAV SCROLL
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// MOBILE MENU
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+document.getElementById('mobileClose').addEventListener('click',closeMobileMenu);
+
+// FADE UP OBSERVER
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible')}
+  });
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// PARALLAX HERO
+window.addEventListener('scroll',()=>{
+  const scroll=window.scrollY;
+  const heroBg=document.querySelector('.hero-bg');
+  const heroOrbs=document.querySelectorAll('.hero-orb');
+  if(heroBg)heroBg.style.transform=`translateY(${scroll*0.3}px)`;
+  heroOrbs.forEach((orb,i)=>{
+    orb.style.transform=`translateY(${scroll*(0.15+i*0.05)}px)`;
+  });
+  const heroCar=document.querySelector('.hero-car');
+  if(heroCar)heroCar.style.transform=`translateY(${scroll*0.2}px)`;
+});
+
+// COMPARE BAR ANIMATION
+const compareObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.compare-fill').forEach(fill=>{
+        const w=fill.style.width;
+        fill.style.width='0';
+        setTimeout(()=>{
+          fill.style.transition='width 1.2s ease';
+          fill.style.width=w;
+        },300);
+      });
+    }
+  });
+},{threshold:0.5});
+const compareBar=document.querySelector('.compare-bar');
+if(compareBar)compareObserver.observe(compareBar);
+</script>
+</body>
+</html>
